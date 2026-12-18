@@ -12,6 +12,12 @@ wall/visited and a second spots the meeting of the two searches.
 First touch is exact: before a level is expanded no meeting has been seen,
 which forces the true distance above da+db, and a meeting found while
 expanding that level gives a path of da+db+1 moves.
+
+The smaller-frontier rule is what keeps the awkward cases cheap: when S or
+E sits in a small sealed pocket, that side's frontier empties after a few
+levels and the answer is -1, instead of flooding the other side's whole
+open region first. On open grids the two searches meet in the middle, so
+roughly half the cells are ever touched.
 """
 
 import os
